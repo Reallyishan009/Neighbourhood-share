@@ -16,7 +16,10 @@ A full-stack web application that allows neighbors to share and borrow items wit
 - **Browse Items**: View all available items in the neighborhood
 - **Search & Filter**: Search by name/description and filter by category/availability
 - **Add Items**: Share your items with the community
-- **Request Borrowing**: Request to borrow items from neighbors
+- **Request Borrowing**: Request to borrow items from neighbors and track or cancel your requests
+- **Map View**: Browse items by location
+- **Profile**: Trust score and activity (sample data for now)
+- **Offline demo mode**: If the API cannot be reached, the client shows a banner and falls back to dummy data
 - **Item Details**: View detailed information about each item
 - **Responsive Design**: Works on desktop and mobile devices
 
@@ -25,29 +28,29 @@ A full-stack web application that allows neighbors to share and borrow items wit
 ### Frontend
 - React 18
 - Vite
-- Tailwind CSS
+- Tailwind CSS 4
 - Radix UI Components
 - Axios for API calls
 - React Router for navigation
 
 ### Backend
 - Node.js
-- Express.js
+- Express 5
 - CORS enabled
 - In-memory data storage (can be extended to use a database)
 
 ## Getting Started
 
 ### Prerequisites
-- Node.js (v16 or higher)
+- Node.js 18 or higher
 - npm or yarn
 
 ### Installation
 
 1. **Clone the repository**
    ```bash
-   git clone <repository-url>
-   cd neighborhood-resource-sharing-app
+   git clone https://github.com/Reallyishan009/Neighbourhood-share.git
+   cd Neighbourhood-share
    ```
 
 2. **Install server dependencies**
@@ -69,7 +72,7 @@ A full-stack web application that allows neighbors to share and borrow items wit
    cd server
    npm run dev
    ```
-   The server will start on `http://localhost:5000`
+   The server will start on `http://localhost:5000` (the client uses this address in development, and the deployed API in production builds)
 
 2. **Start the client** (in a new terminal)
    ```bash
@@ -83,26 +86,33 @@ A full-stack web application that allows neighbors to share and borrow items wit
 
 ## API Endpoints
 
-### Items
-- `GET /api/items` - Get all items
-- `GET /api/items/:id` - Get item by ID
-- `POST /api/items` - Add new item
-- `POST /api/items/:id/borrow` - Request to borrow item
-- `POST /api/items/:id/return` - Return borrowed item
+Items are held in server memory, so data resets when the server restarts.
+
+- `GET /api/items`: list items. Query: `category`, `available` (`true`/`false`), `search` (name, description, tags)
+- `GET /api/items/:id`: one item
+- `POST /api/items`: add an item
+- `POST /api/items/:id/request`: request to borrow an item (fails if not available)
+- `GET /api/my-requests`: your borrow requests
+- `DELETE /api/my-requests/:id`: cancel a request
+- `GET /api/map-items`: items for the map page
+- `GET /api/trust-score/:userId`: profile and trust score (static sample data)
+- `GET /api/categories`, `GET /api/stats`, `GET /api/health`
 
 ## Project Structure
 
 ```
-neighborhood-resource-sharing-app/
+Neighbourhood-share/
 ├── client/                 # React frontend
 │   ├── src/
 │   │   ├── api/           # API functions
-│   │   ├── components/    # Reusable UI components
-│   │   ├── pages/         # Page components
-│   │   └── lib/           # Utility functions
+│   │   ├── components/    # Reusable UI components (ui/ holds the Radix-based ones)
+│   │   ├── data/          # Dummy data used when the API is down
+│   │   ├── pages/         # Home, ItemDetails, AddItem, MyRequests, MapView, UserProfile
+│   │   └── lib/           # Axios client, utilities
 │   └── package.json
 ├── server/                 # Node.js backend
-│   ├── server.js          # Main server file
+│   ├── server.js          # Express app, in-memory data, all routes
+│   ├── vercel.json        # Vercel deployment config
 │   └── package.json
 └── README.md
 ```
