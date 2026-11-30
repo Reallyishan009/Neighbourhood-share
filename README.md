@@ -85,7 +85,7 @@ There is no test for the API or the client, so item validation, requests and the
 - **No accounts.** Every action is by "Current User"; the trust score and profile are fixed sample data.
 - **Borrow requests are never answered.** There is no owner approval step, and a request does not mark the item as borrowed.
 - **The map uses random coordinates** and is not a real map.
-- **CORS is fully open** (`origin: true`, plus a header middleware that sets `*`).
+- **CORS is an allowlist:** the deployed client, `http://localhost:5173` and anything in `FRONTEND_URL`.
 - **Lint is red** (6 errors).
 - **The server file mixes** seed data, validation and routes in one 500-line file.
 
