@@ -15,8 +15,7 @@ app.use(cors({
   optionsSuccessStatus: 200
 }));
 
-// Handle preflight requests explicitly
-app.options('*', cors());
+// Preflight (OPTIONS) is answered by the cors() middleware above. Express 5 rejects the old '*' route pattern.
 
 // Use express built-in parsers instead of body-parser
 app.use(express.json({ limit: '10mb' }));
@@ -489,7 +488,7 @@ app.get("/test", (req, res) => {
 });
 
 // 404 handler for API routes
-app.use("/api/*", (req, res) => {
+app.use("/api", (req, res) => {
   res.status(404).json({
     error: "API endpoint not found",
     path: req.path,
@@ -506,8 +505,13 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-  console.log(`📊 API documentation available at http://localhost:${PORT}/api`);
-  console.log(`💚 Health check at http://localhost:${PORT}/api/health`);
-});
+// Vercel imports the app; run a listener only when started directly (npm start / npm run dev)
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Server running on http://localhost:${PORT}`);
+    console.log(`📊 API documentation available at http://localhost:${PORT}/api`);
+    console.log(`💚 Health check at http://localhost:${PORT}/api/health`);
+  });
+}
+
+module.exports = app;
