@@ -20,7 +20,6 @@ Every number below comes from a real run on 2026-11-30, in this repository.
 | Code | about 4,600 lines of JavaScript and JSX written by the author, 17 commits from 2025-08-03 |
 | Server | one file, `server/server.js` (Express 5, 15 endpoints, in-memory data) |
 | Client | React 18, Vite, Tailwind 4, Radix UI; 6 pages |
-| Committed `node_modules` | **865 files of `server/node_modules` are tracked in git** |
 | Real users | none |
 
 ## Who it is for
@@ -87,7 +86,6 @@ There is no test for the API or the client, so item validation, requests and the
 - **Borrow requests are never answered.** There is no owner approval step, and a request does not mark the item as borrowed.
 - **The map uses random coordinates** and is not a real map.
 - **CORS is fully open** (`origin: true`, plus a header middleware that sets `*`).
-- **`server/node_modules` is committed** (865 files). It should be removed from git and ignored.
 - **Lint is red** (6 errors).
 - **The server file mixes** seed data, validation and routes in one 500-line file.
 
@@ -98,7 +96,6 @@ There is no test for the API or the client, so item validation, requests and the
 3. Use real item locations and a map library.
 4. Add image upload instead of image links.
 5. Add API tests and fix the lint errors.
-6. Remove `server/node_modules` from git.
 
 ## How AI was used
 
